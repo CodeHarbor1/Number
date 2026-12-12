@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#141e30">
 <title>Number Generator</title>
 
 <style>
@@ -11,16 +12,32 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    background: #141e30;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg, #141e30, #243b55);
+    background-attachment: fixed;
     color: white;
+}
+
+/* MOBILE BROWSER BACKGROUND */
+
+@supports (-webkit-touch-callout: none) {
+    html, body {
+        background-color: #141e30;
+    }
 }
 
 .container {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -42,7 +59,6 @@ h2 {
     margin-top: 0;
     margin-bottom: 25px;
 }
-
 
 label {
     display: block;
@@ -118,7 +134,6 @@ button:disabled {
     font-size: 14px;
 }
 
-
 .hidden {
     display: none !important;
 }
@@ -130,6 +145,7 @@ button:disabled {
     inset: 0;
     width: 100%;
     height: 100%;
+    height: 100dvh;
     background: linear-gradient(135deg, #141e30, #243b55);
     display: flex;
     flex-direction: column;
@@ -137,6 +153,8 @@ button:disabled {
     align-items: center;
     z-index: 100;
     padding: 20px;
+    padding-top: env(safe-area-inset-top, 20px);
+    padding-bottom: env(safe-area-inset-bottom, 20px);
 }
 
 #number {
@@ -164,11 +182,11 @@ button:disabled {
     font-size: 15px;
 }
 
-/* TWO COLUMN BUTTONS */
+/* RESULT BUTTONS */
 
 .result-buttons {
     position: absolute;
-    bottom: 35px;
+    bottom: calc(35px + env(safe-area-inset-bottom, 0px));
     left: 20px;
     right: 20px;
     display: grid;
@@ -278,6 +296,7 @@ button:disabled {
     </div>
 
 </div>
+
 <script>
 
 let timer;
@@ -453,6 +472,9 @@ function resetGenerator() {
     document.getElementById("resultStatus").textContent = "";
     document.getElementById("number").textContent = "--";
 }
+
+// HOLD BUTTONS
+
 let holdTimer;
 let repeatTimer;
 
@@ -461,10 +483,8 @@ function startHold(id, amount) {
     clearTimeout(holdTimer);
     clearInterval(repeatTimer);
 
-    // Change once immediately
     changeValue(id, amount);
 
-    // Start repeating after 400ms
     holdTimer = setTimeout(() => {
 
         repeatTimer = setInterval(() => {
@@ -483,7 +503,7 @@ function stopHold() {
     repeatTimer = null;
 }
 
-// Attach events to all step buttons
+// ATTACH EVENTS TO STEP BUTTONS
 
 document.querySelectorAll(".step-btn").forEach(button => {
 
@@ -509,9 +529,8 @@ document.querySelectorAll(".step-btn").forEach(button => {
     button.addEventListener("lostpointercapture", stopHold);
 
 });
+
 </script>
 
 </body>
 </html>
-
-
